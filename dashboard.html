@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f2f5, #eaf7f4);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #24c6a4 0%, #179f82 100%);
+            padding: 20px 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 28px;
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-info {
+            color: white;
+            text-align: right;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .user-info .name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            padding: 10px 24px;
+            background-color: white;
+            color: #24c6a4;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            color: #222;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            color: #1bbc9b;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #222;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-button {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background-color: #1bbc9b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background-color 0.2s ease;
+        }
+
+        .card-button:hover {
+            background-color: #16a085;
+        }
+
+        .secondary-button {
+            background-color: #e74c3c;
+        }
+
+        .secondary-button:hover {
+            background-color: #c0392b;
+        }
+
+        .stats-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .text-analyzer {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .text-analyzer h3 {
+            color: #222;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .text-analyzer > p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px;
+            border: 1px solid #d8e2df;
+            border-radius: 8px;
+            color: #222;
+            font: inherit;
+            line-height: 1.55;
+            resize: vertical;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #1bbc9b;
+            box-shadow: 0 0 0 3px rgba(27, 188, 155, 0.12);
+        }
+
+        .analyzer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .character-count, .analysis-status {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .analysis-status.error { color: #d64545; }
+
+        .inline-result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #f3fbf8;
+            border-left: 4px solid #1bbc9b;
+            border-radius: 8px;
+        }
+
+        .inline-result strong { color: #176d5d; }
+
+        .inline-result p {
+            color: #555;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .image-analyzer {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .image-analyzer h3 { color: #222; font-size: 20px; margin-bottom: 8px; }
+        .image-analyzer > p { color: #777; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+        .image-upload { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .image-file-name { color: #555; font-size: 13px; overflow-wrap: anywhere; }
+        .image-notice { color: #777; font-size: 12px; margin-top: 12px; }
+
+        .stats-section h3 {
+            color: #222;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .activity-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .activity-header h3 { margin-bottom: 0; }
+        .activity-delete-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .activity-delete-controls select { padding: 9px; border: 1px solid #d8e2df; border-radius: 6px; font: inherit; font-size: 13px; }
+
+        .stats-row {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1bbc9b;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .admin-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .admin-panel h3 {
+            color: #222;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f2f5;
+            text-align: left;
+        }
+
+        .admin-table th {
+            color: #555;
+            font-weight: 700;
+            background: #f9fafb;
+        }
+
+        .admin-table tr:hover {
+            background: #f7f9fb;
+        }
+
+        .admin-delete-btn {
+            padding: 8px 14px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .admin-delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .admin-message {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .admin-message.success {
+            background: #d4f4e8;
+            color: #1bbc9b;
+        }
+
+        .admin-message.error {
+            background: #fde4e4;
+            color: #e74c3c;
+        }
+
+        /* The admin panel is revealed by JavaScript only for administrator accounts. */
+        .hidden {
+            display: none;
+        }
+
+        .site-footer {
+            color: #667085;
+            font-size: 13px;
+            text-align: center;
+            margin: 28px 0 8px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .navbar-right {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section,
+            .card,
+            .stats-section {
+                padding: 20px;
+            }
+
+            .stats-row {
+                gap: 15px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Dashboard</h1>
+        <div class="navbar-right">
+            <div class="user-info">
+                <p>Welcome</p>
+                <div class="name" id="user-name">User</div>
+            </div>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Welcome Back! 👋</h2>
+            <p>You are successfully logged in to your account. Here you can manage your profile, view your documents, and access your account settings.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-magic"></i></div>
+                <h3>Analyze Content</h3>
+                <p>Upload a file and detect if it's AI-generated or human-written with confidence scores.</p>
+                <button class="card-button" onclick="window.location.href='/analyze'">Start Analysis</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-user-circle"></i></div>
+                <h3>Profile Settings</h3>
+                <p>Update your profile information and manage your preferences.</p>
+                <button class="card-button" onclick="window.location.href='/profile'">Edit Profile</button>
+            </div>
+        </div>
+
+        <section class="text-analyzer" aria-labelledby="text-analyzer-title">
+            <h3 id="text-analyzer-title"><i class="fas fa-paste"></i> Check Pasted Text</h3>
+            <p>Paste text below to estimate whether it was AI-generated or human-written.</p>
+            <textarea id="text-to-analyze" class="text-input" maxlength="50000" placeholder="Paste your text here..."></textarea>
+            <div class="analyzer-actions">
+                <span id="character-count" class="character-count">0 characters</span>
+                <button id="analyze-text-button" class="card-button" type="button">Analyze Text</button>
+            </div>
+            <div id="analysis-status" class="analysis-status" role="status"></div>
+            <div id="inline-analysis-result" class="inline-result" aria-live="polite"></div>
+        </section>
+
+        <section class="image-analyzer" aria-labelledby="image-analyzer-title">
+            <h3 id="image-analyzer-title"><i class="fas fa-image"></i> Check an Image</h3>
+            <p>Upload a PNG, JPG, JPEG, or WEBP image to check for AI-generation provenance.</p>
+            <div class="image-upload">
+                <input id="image-to-analyze" type="file" accept="image/png,image/jpeg,image/webp">
+                <button id="analyze-image-button" class="card-button" type="button">Analyze Image</button>
+                <button id="clear-image-button" class="card-button secondary-button" type="button">Delete Image</button>
+                <span id="image-file-name" class="image-file-name"></span>
+            </div>
+            <div id="image-analysis-status" class="analysis-status" role="status"></div>
+            <div id="image-analysis-result" class="inline-result" aria-live="polite">
+                <strong id="image-verdict"></strong>
+                <p id="image-scores"></p>
+                <p id="image-evidence"></p>
+            </div>
+            <p class="image-notice">Results are estimates. A missing metadata record cannot prove an image is original.</p>
+        </section>
+
+        <div class="stats-section">
+            <div class="activity-header">
+                <h3>Your Activity</h3>
+                <div class="activity-delete-controls">
+                    <select id="activity-to-delete" aria-label="Activity to delete">
+                        <option value="" selected disabled>Choose activity to delete</option>
+                        <option value="documents">Document analyses</option>
+                        <option value="text">Text checks</option>
+                        <option value="images">Image checks</option>
+                        <option value="all">All activity</option>
+                    </select>
+                    <button id="delete-activity-button" class="card-button secondary-button" type="button">Delete</button>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number" id="text-analysis-count">0</div>
+                    <div class="stat-label">Text Analysis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="document-analysis-count">0</div>
+                    <div class="stat-label">Documents Analysis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="image-analysis-count">0</div>
+                    <div class="stat-label">Images Analysis</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="account-usage-count">0</div>
+                    <div class="stat-label">Usage of Account</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-panel hidden" id="admin-panel">
+            <h3>Admin Panel</h3>
+            <div id="admin-message" class="admin-message"></div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Admin</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-users-body">
+                    <tr><td colspan="5">Loading users...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <footer class="site-footer">&copy; 2026 AI Content Detector. All rights reserved.</footer>
+
+    <script>
+        // Populate user information. The server supplies userData only after login.
+        if (window.userData) {
+            document.getElementById('user-name').textContent = window.userData.name || 'User';
+            if (window.userData.is_admin) {
+                document.getElementById('admin-panel').classList.remove('hidden');
+                loadAdminUsers();
+            }
+        }
+
+        const textInput = document.getElementById('text-to-analyze');
+        const characterCount = document.getElementById('character-count');
+        const analyzeTextButton = document.getElementById('analyze-text-button');
+        const analysisStatus = document.getElementById('analysis-status');
+        const inlineResult = document.getElementById('inline-analysis-result');
+
+        textInput.addEventListener('input', () => {
+            characterCount.textContent = `${textInput.value.length.toLocaleString()} characters`;
+            analysisStatus.textContent = '';
+            analysisStatus.className = 'analysis-status';
+        });
+
+        analyzeTextButton.addEventListener('click', async () => {
+            const text = textInput.value.trim();
+            if (text.length < 20) {
+                analysisStatus.textContent = 'Please paste at least 20 characters.';
+                analysisStatus.className = 'analysis-status error';
+                return;
+            }
+
+            analyzeTextButton.disabled = true;
+            analyzeTextButton.textContent = 'Analyzing...';
+            analysisStatus.textContent = '';
+            inlineResult.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/analyze-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Analysis failed.');
+
+                const verdict = data.ai_percentage >= 50 ? 'Likely AI-generated' : 'Likely human-written';
+                inlineResult.innerHTML = `<strong>${verdict}</strong><p>AI: ${data.ai_percentage}% &nbsp;|&nbsp; Human: ${data.human_percentage}% &nbsp;|&nbsp; Confidence: ${data.confidence}%</p>`;
+                inlineResult.style.display = 'block';
+                document.getElementById('text-analysis-count').textContent = Number(document.getElementById('text-analysis-count').textContent || 0) + 1;
+                document.getElementById('account-usage-count').textContent = Number(document.getElementById('account-usage-count').textContent || 0) + 1;
+            } catch (error) {
+                analysisStatus.textContent = error.message;
+                analysisStatus.className = 'analysis-status error';
+            } finally {
+                analyzeTextButton.disabled = false;
+                analyzeTextButton.textContent = 'Analyze Text';
+            }
+        });
+
+        const imageInput = document.getElementById('image-to-analyze');
+        const analyzeImageButton = document.getElementById('analyze-image-button');
+        const clearImageButton = document.getElementById('clear-image-button');
+        const imageFileName = document.getElementById('image-file-name');
+        const imageAnalysisStatus = document.getElementById('image-analysis-status');
+        const imageAnalysisResult = document.getElementById('image-analysis-result');
+
+        imageInput.addEventListener('change', () => {
+            const image = imageInput.files[0];
+            imageFileName.textContent = image ? image.name : '';
+            imageAnalysisStatus.textContent = '';
+            imageAnalysisStatus.className = 'analysis-status';
+            imageAnalysisResult.style.display = 'none';
+        });
+
+        clearImageButton.addEventListener('click', () => {
+            imageInput.value = '';
+            imageFileName.textContent = '';
+            imageAnalysisStatus.textContent = '';
+            imageAnalysisStatus.className = 'analysis-status';
+            imageAnalysisResult.style.display = 'none';
+        });
+
+        analyzeImageButton.addEventListener('click', async () => {
+            const image = imageInput.files[0];
+            if (!image) {
+                imageAnalysisStatus.textContent = 'Please choose an image first.';
+                imageAnalysisStatus.className = 'analysis-status error';
+                return;
+            }
+            if (image.size > 10 * 1024 * 1024) {
+                imageAnalysisStatus.textContent = 'Image must be 10 MB or smaller.';
+                imageAnalysisStatus.className = 'analysis-status error';
+                return;
+            }
+
+            analyzeImageButton.disabled = true;
+            analyzeImageButton.textContent = 'Analyzing...';
+            imageAnalysisStatus.textContent = '';
+            imageAnalysisResult.style.display = 'none';
+
+            try {
+                const formData = new FormData();
+                formData.append('image', image);
+                const response = await fetch('/api/analyze-image', { method: 'POST', body: formData });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Image analysis failed.');
+
+                document.getElementById('image-verdict').textContent = data.verdict;
+                document.getElementById('image-scores').textContent =
+                    `AI likelihood: ${data.ai_percentage}% | Original likelihood: ${data.original_percentage}% | Confidence: ${data.confidence}%`;
+                document.getElementById('image-evidence').textContent = data.evidence;
+                imageAnalysisResult.style.display = 'block';
+                document.getElementById('image-analysis-count').textContent =
+                    Number(document.getElementById('image-analysis-count').textContent || 0) + 1;
+                document.getElementById('account-usage-count').textContent =
+                    Number(document.getElementById('account-usage-count').textContent || 0) + 1;
+            } catch (error) {
+                imageAnalysisStatus.textContent = error.message;
+                imageAnalysisStatus.className = 'analysis-status error';
+            } finally {
+                analyzeImageButton.disabled = false;
+                analyzeImageButton.textContent = 'Analyze Image';
+            }
+        });
+
+        function showAdminMessage(message, type) {
+            const adminMessage = document.getElementById('admin-message');
+            if (!adminMessage) return;
+            adminMessage.textContent = message;
+            adminMessage.className = 'admin-message ' + type;
+            adminMessage.style.display = 'block';
+            setTimeout(() => {
+                adminMessage.style.display = 'none';
+            }, 4000);
+        }
+
+        async function loadAdminUsers() {
+            if (!window.userData || !window.userData.is_admin) {
+                return;
+            }
+
+            const body = document.getElementById('admin-users-body');
+            try {
+                const response = await fetch('/api/admin/users');
+                if (!response.ok) {
+                    const data = await response.json();
+                    showAdminMessage(data.error || 'Could not load users', 'error');
+                    body.innerHTML = '<tr><td colspan="5">Unable to load users</td></tr>';
+                    return;
+                }
+                const data = await response.json();
+                if (!data.users || !data.users.length) {
+                    body.innerHTML = '<tr><td colspan="5">No users found.</td></tr>';
+                    return;
+                }
+
+                body.innerHTML = data.users.map(user => {
+                    const isAdmin = user.is_admin ? 'Yes' : 'No';
+                    const deleteButton = user.is_admin
+                        ? '<button class="admin-delete-btn" disabled>Protected</button>'
+                        : `<button class="admin-delete-btn" onclick="deleteUser(${user.id})">Delete</button>`;
+                    return `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${escapeHtml(user.name)}</td>
+                            <td>${escapeHtml(user.email)}</td>
+                            <td>${isAdmin}</td>
+                            <td>${deleteButton}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                showAdminMessage('Could not load users', 'error');
+                body.innerHTML = '<tr><td colspan="5">Could not load users</td></tr>';
+            }
+        }
+
+        function escapeHtml(value) {
+            const element = document.createElement('div');
+            element.textContent = value;
+            return element.innerHTML;
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Delete this user account permanently?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/delete-user/${userId}`, {
+                    method: 'DELETE',
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    showAdminMessage(data.error || 'Failed to delete user', 'error');
+                    return;
+                }
+                showAdminMessage(data.message, 'success');
+                loadAdminUsers();
+            } catch (error) {
+                showAdminMessage('Failed to delete user', 'error');
+            }
+        }
+
+        async function loadUserStats() {
+            try {
+                const response = await fetch('/api/user-stats');
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Could not load activity.');
+                if (data.text_analysis_count !== undefined) {
+                    document.getElementById('text-analysis-count').textContent = data.text_analysis_count;
+                }
+                if (data.document_analysis_count !== undefined) {
+                    document.getElementById('document-analysis-count').textContent = data.document_analysis_count;
+                }
+                if (data.image_analysis_count !== undefined) {
+                    document.getElementById('image-analysis-count').textContent = data.image_analysis_count;
+                }
+                if (data.account_usage !== undefined) {
+                    document.getElementById('account-usage-count').textContent = data.account_usage;
+                }
+            } catch (error) {
+                console.log('Could not load stats');
+            }
+        }
+
+        document.getElementById('delete-activity-button').addEventListener('click', async () => {
+            const activityType = document.getElementById('activity-to-delete').value;
+            if (!activityType) {
+                alert('Please choose which activity you want to delete.');
+                return;
+            }
+            if (!confirm(`Delete ${activityType === 'all' ? 'all activity' : activityType + ' activity'}? This cannot be undone.`)) return;
+
+            try {
+                const response = await fetch('/api/delete-activity', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: activityType })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Could not delete activity.');
+                document.getElementById('activity-to-delete').value = '';
+                await loadUserStats();
+                alert(data.message);
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        loadUserStats();
+    </script>
+</body>
+</html>

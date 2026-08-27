@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Your Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="family">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0f2f5, #eaf7f4);
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            width: 1000px;
+            max-width: 100%;
+            background: #ffffff;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .auth-side {
+            flex: 1.2;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .auth-side h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .auth-side p {
+            font-size: 15px;
+            color: #777777;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            background: #f1f7f5;
+            color: #222;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active {
+            background: #1bbc9b;
+            color: #fff;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .input-group {
+            width: 100%;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 48px 15px 20px;
+            background-color: #f1f7f5;
+            border: none;
+            border-radius: 999px;
+            font-size: 14px;
+            color: #333333;
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: #888888;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #667085;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .helper-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .helper-row button {
+            border: none;
+            background: none;
+            color: #1bbc9b;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-submit {
+            padding: 14px 0;
+            background-color: #1bbc9b;
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #16a085;
+        }
+
+        .message {
+            margin-top: 10px;
+            font-size: 13px;
+            min-height: 18px;
+        }
+
+        .message.success {
+            color: #1bbc9b;
+        }
+
+        .message.error {
+            color: #e74c3c;
+        }
+
+        .panel-side {
+            flex: 0.8;
+            background: linear-gradient(135deg, #24c6a4 0%, #179f82 100%);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .panel-side h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .panel-side p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 260px;
+        }
+
+        .panel-side .secondary-btn {
+            padding: 12px 24px;
+            background-color: #ffffff;
+            color: #222222;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .site-footer {
+            color: #667085;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .auth-side, .panel-side {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-side">
+            <h1 id="title">Welcome Back</h1>
+            <p id="subtitle">Sign in to continue</p>
+
+            <div class="toggle-row">
+                <button class="toggle-btn active" data-mode="login" type="button">Login</button>
+                <button class="toggle-btn" data-mode="register" type="button">Register</button>
+            </div>
+
+            <form id="login-form" class="form-container">
+                <div class="input-group"><input id="login-name" type="text" placeholder="Name" required></div>
+                <div class="input-group"><input id="login-password" type="password" placeholder="Password" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye"></i></button></div>
+                <div class="helper-row"><span></span><button type="button" id="switch-to-forgot">Forgot password?</button></div>
+                <button class="btn-submit" type="submit">Login</button>
+            </form>
+
+            <form id="register-form" class="form-container hidden">
+                <div class="input-group"><input id="register-name" type="text" placeholder="Full Name" required></div>
+                <div class="input-group"><input id="register-email" type="email" placeholder="Email" required></div>
+                <div class="input-group"><input id="register-password" type="password" placeholder="Password" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye"></i></button></div>
+                <button class="btn-submit" type="submit">Create Account</button>
+            </form>
+
+            <form id="forgot-form" class="form-container hidden">
+                <div class="input-group"><input id="forgot-email" type="email" placeholder="Email" required></div>
+                <div class="input-group"><input id="forgot-password" type="password" placeholder="New Password" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye"></i></button></div>
+                <button class="btn-submit" type="submit">Update Password</button>
+            </form>
+
+            <div id="message" class="message"></div>
+        </div>
+
+        <div class="panel-side">
+            <h2 id="panel-title">New Here?</h2>
+            <p id="panel-text">Create an account and analysis your documents and text.</p>
+            <button class="secondary-btn" id="panel-button" type="button">Register</button>
+        </div>
+    </div>
+    <footer class="site-footer">&copy; 2026 AI Content Detector. All rights reserved.</footer>
+
+    <script>
+        const forms = {
+            login: document.getElementById('login-form'),
+            register: document.getElementById('register-form'),
+            forgot: document.getElementById('forgot-form')
+        };
+        const messageBox = document.getElementById('message');
+        const title = document.getElementById('title');
+        const subtitle = document.getElementById('subtitle');
+        const panelTitle = document.getElementById('panel-title');
+        const panelText = document.getElementById('panel-text');
+        const panelButton = document.getElementById('panel-button');
+        const toggles = document.querySelectorAll('.toggle-btn');
+        let currentMode = 'login';
+
+        document.querySelectorAll('.password-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.parentElement.querySelector('input');
+                const showPassword = input.type === 'password';
+                input.type = showPassword ? 'text' : 'password';
+                button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+                button.setAttribute('aria-pressed', String(showPassword));
+                button.innerHTML = `<i class="fas fa-eye${showPassword ? '-slash' : ''}"></i>`;
+            });
+        });
+
+        function showMode(mode) {
+            currentMode = mode;
+            Object.entries(forms).forEach(([key, form]) => {
+                form.classList.toggle('hidden', key !== mode);
+            });
+
+            toggles.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+
+            if (mode === 'login') {
+                title.textContent = 'Sign In';
+                subtitle.textContent = 'Log in to continue';
+                panelTitle.textContent = 'New Here?';
+                panelText.textContent = 'Create an account and analysis your documents and text.';
+                panelButton.textContent = 'Register';
+            } else if (mode === 'register') {
+                title.textContent = 'Create Account';
+                subtitle.textContent = 'Join us today';
+                panelTitle.textContent = 'Already Have One?';
+                panelText.textContent = 'Sign in with your existing account.';
+                panelButton.textContent = 'Sign In';
+            } else {
+                title.textContent = 'Reset Your Password';
+                subtitle.textContent = 'Set a new password';
+                panelTitle.textContent = 'Remember It?';
+                panelText.textContent = 'Return to sign in again.';
+                panelButton.textContent = 'Sign In';
+            }
+        }
+
+        toggles.forEach(btn => {
+            btn.addEventListener('click', () => showMode(btn.dataset.mode));
+        });
+
+        document.getElementById('switch-to-forgot').addEventListener('click', () => showMode('forgot'));
+        panelButton.addEventListener('click', () => showMode(currentMode === 'login' ? 'register' : 'login'));
+
+        async function postJson(url, payload) {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || 'Request failed');
+            }
+            return data;
+        }
+
+        forms.login.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            messageBox.className = 'message';
+            try {
+                const data = await postJson('/api/login', {
+                    name: document.getElementById('login-name').value,
+                    password: document.getElementById('login-password').value
+                });
+                messageBox.className = 'message success';
+                messageBox.textContent = `${data.message} Welcome, ${data.user.name}!`;
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 400);
+            } catch (error) {
+                messageBox.className = 'message error';
+                messageBox.textContent = error.message;
+            }
+        });
+
+        forms.register.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            messageBox.className = 'message';
+            try {
+                const data = await postJson('/api/register', {
+                    name: document.getElementById('register-name').value,
+                    email: document.getElementById('register-email').value,
+                    password: document.getElementById('register-password').value
+                });
+                messageBox.className = 'message success';
+                messageBox.textContent = `${data.message} Please sign in to continue.`;
+                forms.register.reset();
+                showMode('login');
+                document.getElementById('login-name').focus();
+            } catch (error) {
+                messageBox.className = 'message error';
+                messageBox.textContent = error.message;
+            }
+        });
+
+        forms.forgot.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            messageBox.className = 'message';
+            try {
+                const data = await postJson('/api/forgot-password', {
+                    email: document.getElementById('forgot-email').value,
+                    newPassword: document.getElementById('forgot-password').value
+                });
+                messageBox.className = 'message success';
+                messageBox.textContent = data.message;
+                forms.forgot.reset();
+            } catch (error) {
+                messageBox.className = 'message error';
+                messageBox.textContent = error.message;
+            }
+        });
+
+        showMode('login');
+    </script>
+</body>
+</html>
