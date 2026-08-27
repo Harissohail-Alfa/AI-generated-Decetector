@@ -9,6 +9,8 @@ from image_detector import analyze_image_for_ai
 import os
 from datetime import datetime
 
+import utils.transport
+import utils.session
 app = Flask(__name__)
 app.secret_key = "secretkey123"
 
